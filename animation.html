@@ -31,6 +31,13 @@
   // Opened by double-click (file://)? Browsers block reading the .jsx files then,
   // so load a copy of them as a plain script. Rebuild it with animation/make-offline.py.
   if (location.protocol === 'file:') document.write('<script src="animation/jsx-sources.js"><\/script>');
+
+  // Always start from the top: the player remembers where you left off in
+  // localStorage, so forget that before it loads.
+  try { localStorage.removeItem('animstage-v3:t'); } catch (e) {}
+  // Coming back with the browser's back/forward button can restore the page
+  // mid-animation from cache; reload it so it starts over there too.
+  window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
 </script>
 <script data-packed-page="Surprise Plan.dc.html" src="animation/page-runtime.js"></script>
 <meta charset="utf-8">
@@ -97,8 +104,6 @@
     var bands = box.querySelectorAll('.band');
     var t0 = Date.now(), shown = 0, finished = false;
     var EXPECTED = 13; // roughly how many files under animation/ the page pulls in
-    var savedT = 0;
-    try { savedT = parseFloat(localStorage.getItem('animstage-v3:t') || '0') || 0; } catch (e) {}
 
     // each band is drawn as one dash the length of the ring, slid along to reveal p (0..1) of it
     function setBand(p) {
@@ -132,7 +137,7 @@
       setTimeout(function () {
         box.classList.add('done');                          // fade out
         // the animation kept running under this screen; start it from the top
-        if (savedT < 0.5) window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', code: 'Home' }));
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', code: 'Home' }));
         setTimeout(function () { box.remove(); }, 650);
       }, 1150);
     }
