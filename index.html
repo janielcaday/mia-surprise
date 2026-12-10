@@ -202,6 +202,7 @@
   .wishes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 44px; }
   .wish { position: relative; display: flex; flex-direction: column; text-decoration: none; background: var(--surface); border-radius: var(--r-lg); padding: 28px; transition: transform .15s ease; }
   .wish:hover { transform: translateY(-3px) rotate(-.5deg); }
+  div.wish:hover { transform: none; } /* non-link cards: no lift, so they don't look clickable */
   .wish .price { position: absolute; top: 22px; right: 22px; font-weight: 700; font-size: 13px; color: var(--accent-700); background: var(--accent-200); border-radius: 999px; padding: 4px 10px; }
   .wish h3 { font-size: 24px; line-height: 1.1; margin: 0 56px 8px 0; }
   .wish h3 s { text-decoration-thickness: 3px; text-decoration-color: var(--accent); }
@@ -362,11 +363,12 @@
           <h3>dont forget</h3>
           <p class="note">some items you might not typically pack</p>
           <ul class="bring">
-            <li><label><input type="checkbox" data-k="7"><span>something to drink or share</span></label></li>
-            <li><label><input type="checkbox" data-k="0"><span>warm layers + a real jacket (mountains get cold at night)</span></label></li>
+            <li><label><input type="checkbox" data-k="0"><span>something to drink or share</span></label></li>
+            <li><label><input type="checkbox" data-k="1"><span>warm layers + a real jacket (mountains get cold at night)</span></label></li>
             <li><label><input type="checkbox" data-k="2"><span>towel + swimsuit for hot tub (if you're brave lol)</span></label></li>
-            <li><label><input type="checkbox" data-k="4"><span>your ID</span></label></li>
-            <li><label><input type="checkbox" data-k="5"><span>slippers or house socks</span></label></li>
+            <li><label><input type="checkbox" data-k="3"><span>your ID</span></label></li>
+            <li><label><input type="checkbox" data-k="4"><span>slippers or house socks</span></label></li>
+            <li><label><input type="checkbox" data-k="5"><span>extra pillow(s) or blanket if you want</span></label></li>
           </ul>
           <p class="note" style="margin-top:14px">checkmarks save on your phone so you can pack as you go.</p>
         </div>
@@ -379,9 +381,9 @@
     <div class="wrap">
       <div class="eyebrow">gift ideas</div>
       <h2 style="font-size: clamp(40px, 6vw, 64px)">mia’s wishlist</h2>
-      <p class="lede">totally optional! text me or rachel before buying so nobody doubles up</p>
+      <p class="lede">totally optional! text me or rachel before buying so nobody doubles up. doesn't have to be on this list either, but just some ideas :)</p>
       <div class="wishes">
-          <a class="wish" href="#" target="_blank" rel="noopener">
+          <a class="wish" href="https://www.homedepot.com/c/gift-cards?mtc=SEM-BF-CDP-GGL-NA-NA-NA-Multi-NA-RSA-NA-NA-NA-NA-BT2-NA-NA-NA-THD_GiftCards&cm_mmc=SEM-BF-CDP-GGL-NA-NA-NA-Multi-NA-RSA-NA-NA-NA-NA-BT2-NA-NA-NA-THD_GiftCards-80735853-3253418253-306878471&gclsrc=aw.ds&gad_source=1&gad_campaignid=80735853&gbraid=0AAAAADq61UdDk4aSGtDQfE1RUrdHAclyk&gclid=CjwKCAiAuOnYBhA1EiwAH9Hv_NNwTr3mAAnbelSPvSOMfsYXkGUS6plZngb7HY27kt6lCPYyciInvhoCMLcQAvD_BwE" target="_blank" rel="noopener">
             <span class="price">any</span><h3>home depot gift card</h3><p>any amount · dont worry about doubling up</p><span class="go">view ↗</span>
           </a>
           <a class="wish" href="https://www.walmart.com/ip/Hyper-Tough-16-Ounce-Rubber-Mallet-with-Wood-Handle-TH70020A/17190610?wmlspartner=wlpa&selectedSellerId=0&wl13=2154&adid=2222222229717190610_6717393768_23887149012&wl0=&wl1=g&wl2=c&wl3=&wl4=&wl5=9010780&wl6=&wl7=&wl8=&wl9=pla&wl10=8175035&wl11=local&wl12=17190610&veh=sem&gclsrc=aw.ds&gad_source=1&gad_campaignid=23892387002&gbraid=0AAAAADmfBIpBkioQqCJ2HpGAnT0kRd9k5&gclid=Cj0KCQiAz9nYBhDbARIsAHKZyosjStXKkmSiyj_n716jnIr8B1Nmxa8q1HVPgcstc71yaGL2r-C1tYcaAt02EALw_wcB&sid=be08c5ab-be7a-4e1e-b9c5-ffff51cd3aae" target="_blank" rel="noopener">
@@ -390,12 +392,13 @@
           <a class="wish" href="https://pin.it/4HDxmKscr" target="_blank" rel="noopener">
             <span class="price">$</span><h3>cheap earrings</h3><p>silver/gold/mixed · literally from amazon is totally fine!</p><span class="go">view ↗</span>
           </a>
-          <a class="wish" href="https://www.uniqlo.com/us/en/products/E465755-000/00?colorDisplayCode=09&sizeDisplayCode=003" target="_blank" rel="noopener">
-            <span class="price">any</span><h3>clothes</h3></h3><p>link to her pinterest</p></br><span class="go">view ↗</span>
+          <a class="wish" href="https://pin.it/3X4UqzBsg" target="_blank" rel="noopener">
+            <span class="price">any</span><h3>clothes</h3></h3><p>link to her pinterest · size S top · size M bottoms · (athletic clothes work too!)</p></br><span class="go">view ↗</span>
           </a>
-          <a class="wish" href="https://www.uniqlo.com/us/en/products/E465755-000/00?colorDisplayCode=09&sizeDisplayCode=003" target="_blank" rel="noopener">
-            <span class="price">any</span><h3>athletic clothes</h3><p>tops size S · pants size M · black, brown, blue, purple, or green</p><span class="go">view ↗</span>
-          </a>
+          <!-- not a link on purpose: no specific item to buy
+          <div class="wish">
+            <span class="price">any</span><h3>athletic clothes</h3><p>tops size S · pants size M · black, brown, blue, purple, or green</p>
+          </div> -->
           <a class="wish" href="https://www.uniqlo.com/us/en/products/E465755-000/00?colorDisplayCode=09&sizeDisplayCode=003" target="_blank" rel="noopener">
             <span class="price">$$</span><h3>uniqlo airism t-shirt</h3></h3><p>size S</p></br><span class="go">view ↗</span>
           </a>
@@ -497,7 +500,7 @@ document.querySelectorAll('.copy').forEach(btn => {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
   // packing checklist, saved on this device
-  const PACK_KEY = 'mia-pack-v1';
+  const PACK_KEY = 'mia-pack-v2'; // bump when list items are reordered/renumbered so old ticks don't land on the wrong item
   const packed = JSON.parse(localStorage.getItem(PACK_KEY) || '{}');
   document.querySelectorAll('.bring input').forEach(cb => {
     cb.checked = !!packed[cb.dataset.k];
