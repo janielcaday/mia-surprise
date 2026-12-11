@@ -178,7 +178,7 @@
   }
 
   /* weather + packing */
-  #weather, #pack, #playlist { scroll-margin-top: 80px; }
+  #weather, #pack, #covered, #playlist { scroll-margin-top: 80px; }
   .prep-grid { display: grid; grid-template-columns: 1fr; gap: 22px; margin-top: 44px; }
   .wx-now { margin: 0; font-size: 18px; }
   .wx-now b { font: 400 34px/1 var(--head); color: var(--sage-900); margin-right: 6px; }
@@ -192,6 +192,10 @@
   .wx-note { margin: 14px 0 0; font-size: 14px; color: var(--sage-700); }
   .bring { list-style: none; margin: 0; padding: 0; }
   .bring li + li { border-top: 1px solid var(--divider); }
+  .got { list-style: none; margin: 0; padding: 0; }
+  .got li { display: flex; gap: 12px; align-items: center; padding: 10px 0; }
+  .got li::before { content: ""; flex: none; width: 22px; height: 22px; border-radius: 7px; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6.5 11.2l3 3 6-6.4' fill='none' stroke='%23f5ead8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 22px no-repeat; } /* static tick, same look as a checked .bring box */
+  .got li + li { border-top: 1px solid var(--divider); }
   .bring label { display: flex; gap: 12px; align-items: center; padding: 10px 0; cursor: pointer; }
   .bring input { appearance: none; flex: none; width: 22px; height: 22px; margin: 0; border-radius: 7px; border: 2px solid var(--accent-300); background: var(--bg); display: grid; place-items: center; cursor: pointer; transition: background .15s, border-color .15s; }
   .bring input:checked { background: var(--accent); border-color: var(--accent); }
@@ -254,6 +258,7 @@
       <li><a href="#pack">pack</a></li>
       <li><a href="#wishlist">wishlist</a></li>
       <li><a href="#playlist">playlist</a></li>
+      <!-- ALREADY COVERED: <li><a href="#covered">covered</a></li> -->
       <li><a href="#watch">watch</a></li>
     </ul>
   </div>
@@ -295,6 +300,7 @@
             <dt>wifi</dt><dd>available when you arrive</dd>
             <dt>door code</dt><dd>sent day-of in the group chat</dd>
             <dt>game room</dt><dd><div class="chips"><span>pool table</span><span>arcade games</span><span>shuffleboard</span><span>tv</span></div></dd>
+            <dt>other amenities</dt><dd><div class="chips"><span>hot tub</span><span>fire pit</span></dd>
           </dl>
         </div>
 
@@ -361,16 +367,18 @@
         -->
         <div class="card" id="pack">
           <h3>dont forget</h3>
-          <p class="note">some items you might not typically pack</p>
+          <p class="note">some items you might not typically pack! checkmarks save on your phone so you can pack as you go</p>
           <ul class="bring">
             <li><label><input type="checkbox" data-k="0"><span>something to drink or share</span></label></li>
-            <li><label><input type="checkbox" data-k="1"><span>warm layers + a real jacket (mountains get cold at night)</span></label></li>
-            <li><label><input type="checkbox" data-k="2"><span>towel + swimsuit for hot tub (if you're brave lol)</span></label></li>
-            <li><label><input type="checkbox" data-k="3"><span>your ID</span></label></li>
-            <li><label><input type="checkbox" data-k="4"><span>slippers or house socks</span></label></li>
-            <li><label><input type="checkbox" data-k="5"><span>extra pillow(s) or blanket if you want</span></label></li>
+            <li><label><input type="checkbox" data-k="1"><span>warm layers + a REAL jacket (i dont wanna hear abt anyone getting sick 😑)</span></label></li>
+            <li><label><input type="checkbox" data-k="2"><span>towel</span></label></li>
+            <li><label><input type="checkbox" data-k="3"><span>swimsuit + flipflops for hot tub</span></label></li>
+            <li><label><input type="checkbox" data-k="4"><span>your ID</span></label></li>
+            <li><label><input type="checkbox" data-k="5"><span>slippers or house socks</span></label></li>
+            <li><label><input type="checkbox" data-k="6"><span>extra pillow(s) or blanket if you want</span></label></li>
+            <li><label><input type="checkbox" data-k="7" checked><span>your undeniable love and affection for mia</span></label></li>
           </ul>
-          <p class="note" style="margin-top:14px">checkmarks save on your phone so you can pack as you go.</p>
+          <p class="note" style="margin-top:14px">and everything else you typically pack</p>
         </div>
       </div>
     </div>
@@ -387,13 +395,16 @@
             <span class="price">any</span><h3>home depot gift card</h3><p>any amount · dont worry about doubling up</p><span class="go">view ↗</span>
           </a>
           <a class="wish" href="https://www.walmart.com/ip/Hyper-Tough-16-Ounce-Rubber-Mallet-with-Wood-Handle-TH70020A/17190610?wmlspartner=wlpa&selectedSellerId=0&wl13=2154&adid=2222222229717190610_6717393768_23887149012&wl0=&wl1=g&wl2=c&wl3=&wl4=&wl5=9010780&wl6=&wl7=&wl8=&wl9=pla&wl10=8175035&wl11=local&wl12=17190610&veh=sem&gclsrc=aw.ds&gad_source=1&gad_campaignid=23892387002&gbraid=0AAAAADmfBIpBkioQqCJ2HpGAnT0kRd9k5&gclid=Cj0KCQiAz9nYBhDbARIsAHKZyosjStXKkmSiyj_n716jnIr8B1Nmxa8q1HVPgcstc71yaGL2r-C1tYcaAt02EALw_wcB&sid=be08c5ab-be7a-4e1e-b9c5-ffff51cd3aae" target="_blank" rel="noopener">
-            <span class="price">$</span><h3>rubber sledgehammer</h3><p>…i have no idea either lol</p><span class="go">view ↗</span>
+            <span class="price">$</span><h3>rubber sledgehammer</h3><p>…i have no idea either 😭</p><span class="go">view ↗</span>
           </a>
           <a class="wish" href="https://pin.it/4HDxmKscr" target="_blank" rel="noopener">
             <span class="price">$</span><h3>cheap earrings</h3><p>silver/gold/mixed · literally from amazon is totally fine!</p><span class="go">view ↗</span>
           </a>
           <a class="wish" href="https://pin.it/3X4UqzBsg" target="_blank" rel="noopener">
             <span class="price">any</span><h3>clothes</h3></h3><p>link to her pinterest · size S top · size M bottoms · (athletic clothes work too!)</p></br><span class="go">view ↗</span>
+          </a>
+          <a class="wish" href="https://a.co/d/01Q7ejv7" target="_blank" rel="noopener">
+            <span class="price">$$</span><h3>tripod for phone</h3><p>any brand works!</p><span class="go">view ↗</span>
           </a>
           <!-- not a link on purpose: no specific item to buy
           <div class="wish">
@@ -406,7 +417,7 @@
             <span class="price">$$</span><h3><s>boulder block</s></h3><p>claimed!</p><span class="go">view ↗</span>
           </a>
           <a class="wish" href="https://www.amazon.com/s?k=laser+level&crid=1159NZ0LIT3GL&sprefix=laser+level%2Caps%2C173&ref=nb_sb_noss_1" target="_blank" rel="noopener">
-            <span class="price">$$</span><h3>laser level</h3><p>no brand in particular wanted</p><span class="go">view ↗</span>
+            <span class="price">$$</span><h3>laser level</h3><p>any brand works!</p><span class="go">view ↗</span>
           </a>
           <a class="wish" href="https://a.co/d/01Q7ejv7" target="_blank" rel="noopener">
             <span class="price">$$$</span><h3>handheld leaf blower</h3><p>if anyone wants to go in w/ others on a gift</p><span class="go">view ↗</span>
@@ -418,10 +429,21 @@
         <svg class="spot" viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M6.5 9.3c3.7-1.1 8-.8 11.2 1.1M7.2 12.5c3-.9 6.5-.6 9.2 1M7.9 15.5c2.4-.6 5-.4 7.1.8" fill="none" stroke="var(--sage-900)" stroke-width="1.6" stroke-linecap="round"/></svg>
         <div>
           <h3>the party playlist</h3>
-          <p>add the songs you want to hear saturday night.</p>
+          <p>add the songs you want to hear!</p>
         </div>
         <a class="btn" href="https://open.spotify.com/playlist/7uja4XpSVje7DNv1PPJTQS?si=6c710769552c4b61&pt=f6360de81fa5e398acbbc239bb2eb362" target="_blank" rel="noopener">open in spotify</a>
       </div>
+      <!-- ALREADY COVERED (commented out for now). items are placeholders: swap in what's actually being provided. uncomment this card + the "covered" nav link to bring it back.
+      <div class="card" id="covered" style="margin-top:22px">
+        <h3>already covered</h3>
+        <p class="note">i’m providing these, so no need to bring them</p>
+        <ul class="got">
+          <li>item 1</li>
+          <li>item 2</li>
+          <li>item 3</li>
+        </ul>
+      </div>
+      -->
     </div>
   </section>
 
@@ -503,7 +525,7 @@ document.querySelectorAll('.copy').forEach(btn => {
   const PACK_KEY = 'mia-pack-v2'; // bump when list items are reordered/renumbered so old ticks don't land on the wrong item
   const packed = JSON.parse(localStorage.getItem(PACK_KEY) || '{}');
   document.querySelectorAll('.bring input').forEach(cb => {
-    cb.checked = !!packed[cb.dataset.k];
+    cb.checked = cb.defaultChecked || !!packed[cb.dataset.k]; // pre-ticked items (love for mia) always load ticked, whatever was saved
     cb.addEventListener('change', () => { packed[cb.dataset.k] = cb.checked; localStorage.setItem(PACK_KEY, JSON.stringify(packed)); });
   });
 
