@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the games · operation: mia's 25th birthday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5ead8; --surface: #ebddc5; --text: #201e1d; --muted: #645c50;
+    --n100: #f9f4ed; --n300: #dcd3c4; --n400: #c0b6a5;
+    --accent: #c67139; --accent-200: #ffe1d0; --accent-300: #ffc6a5; --accent-700: #8c491a; --accent-800: #643312;
+    --sage: #7a8a5e; --sage-200: #e1eecc; --sage-700: #56633f; --sage-900: #272e1b;
+    --cup: #d1453b; --bag: #c9a36b;
+    --head: "Caprasimo", system-ui, sans-serif;
+    --body: "Figtree", system-ui, sans-serif;
+    --r-md: 16px; --r-lg: 28px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.55 var(--body); -webkit-font-smoothing: antialiased; }
+  h1, h2 { font-family: var(--head); font-weight: 400; margin: 0; letter-spacing: -0.015em; line-height: 1.05; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  .back { display: inline-flex; align-items: center; gap: 6px; margin-top: 24px; padding: 8px 14px; border-radius: 999px;
+    background: var(--surface); color: var(--text); text-decoration: none; font: 700 14px/1 var(--body); }
+  .back:hover { background: var(--n300); }
+  header { padding: 48px 0 8px; }
+  .eyebrow { font: 700 13px/1 var(--body); letter-spacing: 0.08em; color: var(--muted); margin-bottom: 14px; }
+  h1 { font-size: clamp(48px, 8vw, 88px); }
+  .lede { font-size: 20px; color: var(--muted); max-width: 600px; margin: 18px 0 0; text-wrap: pretty; }
+
+  .games { display: grid; gap: 28px; padding: 48px 0 32px; }
+  .game { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center; padding: 32px; border-radius: var(--r-lg); background: var(--surface); }
+  .game:nth-child(2) { background: var(--sage-200); }
+  .game:nth-child(3) { background: var(--accent-200); }
+  .game:nth-child(4) { background: var(--n100); }
+  .scene { background: var(--bg); border-radius: var(--r-md); overflow: hidden; }
+  .game:nth-child(4) .scene { background: var(--surface); }
+  .scene svg { display: block; width: 100%; height: auto; }
+  .num { font: 400 22px/1 var(--head); color: var(--accent); }
+  .game h2 { font-size: clamp(30px, 4vw, 42px); margin: 8px 0 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .chips span { padding: 6px 12px; border-radius: 999px; background: color-mix(in srgb, var(--text) 8%, transparent); font: 700 13px/1 var(--body); }
+  .chips .prize { background: var(--accent); color: var(--bg); }
+  .game ol { margin: 0; padding-left: 20px; }
+  .game li + li { margin-top: 6px; }
+  footer { padding: 32px 0 64px; color: var(--muted); font-size: 15px; text-align: center; }
+
+  @media (max-width: 760px) {
+    .game { grid-template-columns: 1fr; padding: 22px; gap: 20px; }
+  }
+
+  /* ---------- shared scene bits ---------- */
+  svg text { font-family: var(--body); }
+  .lbl { font: 700 12px var(--body); fill: var(--muted); letter-spacing: 0.04em; }
+  .ring-bg { fill: none; stroke: var(--n300); stroke-width: 5; }
+  .ring { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 126; transform: rotate(-90deg); transform-box: fill-box; transform-origin: center; }
+  .ball { fill: #fff; stroke: var(--n400); stroke-width: 1.5; }
+
+  /* ---------- 1. hungry hungry reindeer (8s loop) ---------- */
+  .g1 .ring { animation: ring 8s linear infinite; }
+  @keyframes ring { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 126; } }
+  .g1 .carry { animation: carry 2s ease-in-out infinite; }
+  @keyframes carry {
+    0%, 15% { transform: translate(86px, 152px); }
+    45% { transform: translate(190px, 86px); }
+    72%, 80% { transform: translate(300px, 150px); }
+    100% { transform: translate(86px, 152px); }
+  }
+  .g1 .carry .ball { animation: held 2s step-end infinite; }
+  @keyframes held { 0% { opacity: 1; } 76% { opacity: 0; } }
+  .g1 .pb { opacity: 0; }
+  .g1 .pb1 { animation: pb1 8s step-end infinite; }
+  .g1 .pb2 { animation: pb2 8s step-end infinite; }
+  .g1 .pb3 { animation: pb3 8s step-end infinite; }
+  .g1 .pb4 { animation: pb4 8s step-end infinite; }
+  @keyframes pb1 { 0% { opacity: 0; } 19% { opacity: 1; } 99% { opacity: 0; } }
+  @keyframes pb2 { 0% { opacity: 0; } 44% { opacity: 1; } 99% { opacity: 0; } }
+  @keyframes pb3 { 0% { opacity: 0; } 69% { opacity: 1; } 99% { opacity: 0; } }
+  @keyframes pb4 { 0% { opacity: 0; } 94% { opacity: 1; } 99% { opacity: 0; } }
+
+  /* ---------- 2. christmas touchdown (5s loop) ---------- */
+  .g2 .placer { transform-origin: 140px 190px; animation: lean 5s ease-in-out infinite; }
+  @keyframes lean { 0%, 10% { transform: rotate(0); } 45%, 60% { transform: rotate(78deg); } 85%, 100% { transform: rotate(0); } }
+  .g2 .holder { transform-origin: 100px 190px; animation: brace 5s ease-in-out infinite; }
+  @keyframes brace { 0%, 10% { transform: rotate(-4deg); } 45%, 60% { transform: rotate(-16deg); } 85%, 100% { transform: rotate(-4deg); } }
+  .g2 .hgift { animation: hgift 5s step-end infinite; }
+  @keyframes hgift { 0% { opacity: 1; } 50% { opacity: 0; } 92% { opacity: 1; } }
+  .g2 .ggift { opacity: 0; animation: ggift 5s step-end infinite; }
+  @keyframes ggift { 0% { opacity: 0; } 50% { opacity: 1; } 92% { opacity: 0; } }
+  .g2 .measure { transform-box: view-box; transform-origin: 154px 206px; animation: measure 5s ease-out infinite; }
+  @keyframes measure { 0%, 50% { transform: scaleX(0); opacity: 0; } 62% { transform: scaleX(1); opacity: 1; } 88% { transform: scaleX(1); opacity: 1; } 92%, 100% { opacity: 0; } }
+
+  /* ---------- 3. santa's password (9s loop) ---------- */
+  .g3 .items { animation: items 9s linear infinite; }
+  @keyframes items { 0% { opacity: 0; } 3%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+  .g3 .tree { animation: tree 9s ease-in-out infinite; }
+  @keyframes tree {
+    0%, 15% { transform: translate(0, 0); } 20% { transform: translate(75px, -36px); } 25%, 40% { transform: translate(150px, 0); }
+    45% { transform: translate(100px, -36px); } 50%, 100% { transform: translate(50px, 0); }
+  }
+  .g3 .bell { animation: bell 9s ease-in-out infinite; }
+  @keyframes bell { 0%, 15% { transform: translate(0, 0); } 20% { transform: translate(-75px, -14px); } 25%, 100% { transform: translate(-150px, 0); } }
+  .g3 .star { animation: star 9s ease-in-out infinite; }
+  @keyframes star {
+    0%, 40% { transform: translate(0, 0); } 45% { transform: translate(50px, -14px); } 50%, 65% { transform: translate(100px, 0); }
+    70% { transform: translate(75px, -36px); } 75%, 100% { transform: translate(50px, 0); }
+  }
+  .g3 .gift { animation: gift 9s ease-in-out infinite; }
+  @keyframes gift { 0%, 65% { transform: translate(0, 0); } 70% { transform: translate(25px, -14px); } 75%, 100% { transform: translate(50px, 0); } }
+  .g3 .slots rect { animation: match 9s step-end infinite; }
+  @keyframes match { 0% { fill: var(--n100); } 78% { fill: var(--sage-200); } 96% { fill: var(--n100); } }
+  .g3 .win { opacity: 0; transform-box: fill-box; transform-origin: center; animation: win 9s ease-out infinite; }
+  @keyframes win { 0%, 79% { opacity: 0; transform: scale(.4); } 84%, 92% { opacity: 1; transform: scale(1); } 96%, 100% { opacity: 0; transform: scale(1); } }
+
+  /* ---------- 4. snowball sack ----------
+     one throw = 3s. the catcher hands the bag back and walks to the back of the line while
+     everyone steps up, so each person's walk takes 4 throws (12s); they're staggered by 3s. */
+  .g4 .ring { animation: ring 12s linear infinite; }
+  .g4 .tarm { transform-origin: 321px 126px; animation: toss 3s ease-in-out infinite; }
+  @keyframes toss { 0% { transform: rotate(-25deg); } 10% { transform: rotate(-25deg); } 35%, 75% { transform: rotate(25deg); } 92% { transform: rotate(60deg); } 100% { transform: rotate(-25deg); } }
+  .g4 .bx { animation: bx 3s infinite; }
+  @keyframes bx { 0% { transform: translateX(308px); animation-timing-function: linear; } 30%, 100% { transform: translateX(245px); } }
+  .g4 .by { animation: by 3s infinite; }
+  @keyframes by {
+    0% { transform: translateY(98px); opacity: 1; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+    15% { transform: translateY(18px); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
+    30% { transform: translateY(88px); opacity: 1; }
+    34%, 100% { transform: translateY(88px); opacity: 0; }
+  }
+  /* the bag: held up at the front, handed back, carried forward by the next catcher */
+  .g4 .bag { animation: bag 3s ease-in-out infinite; }
+  @keyframes bag { 0%, 40% { transform: translate(245px, 90px); } 55% { transform: translate(195px, 146px); } 85%, 100% { transform: translate(245px, 90px); } }
+  /* arms up (holding the bag) only while that person is at the front with it */
+  .g4 .parms { animation: parms 12s step-end infinite; animation-delay: inherit; }
+  @keyframes parms { 0% { opacity: 1; } 10.5% { opacity: 0; } 96.25% { opacity: 1; } }
+  .g4 .p { animation: walk 12s ease-in-out infinite; }
+  .g4 .p2 { animation-delay: -9s; } .g4 .p3 { animation-delay: -6s; } .g4 .p4 { animation-delay: -3s; }
+  @keyframes walk {
+    0%, 13.75% { transform: translateX(245px); opacity: 1; }
+    17.5% { transform: translate(170px, 4px); opacity: .35; }
+    21.25%, 38.75% { transform: translateX(95px); opacity: 1; }
+    46.25%, 63.75% { transform: translateX(145px); }
+    71.25%, 88.75% { transform: translateX(195px); }
+    96.25%, 100% { transform: translateX(245px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) { .scene * { animation-play-state: paused !important; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <a class="back" href="index.html">&larr; back</a>
+
+  <header>
+    <div class="eyebrow">game night</div>
+    <h1>the games</h1>
+    <p class="lede">four games, in order. winning some of them gets your team a head start in the next one, so it pays to win early.</p>
+  </header>
+
+  <div class="games">
+
+    <!-- 1. HUNGRY HUNGRY REINDEER -->
+    <article class="game">
+      <div class="scene g1">
+        <svg viewBox="0 0 400 220" role="img" aria-label="two solo cups pinch a cotton ball from the pile and drop it on a plate while a 60 second timer runs">
+          <rect x="20" y="180" width="360" height="12" rx="6" fill="var(--n300)"/>
+          <!-- pile -->
+          <circle class="ball" cx="62" cy="172" r="8"/><circle class="ball" cx="78" cy="172" r="8"/><circle class="ball" cx="94" cy="172" r="8"/>
+          <circle class="ball" cx="110" cy="172" r="8"/><circle class="ball" cx="70" cy="158" r="8"/><circle class="ball" cx="86" cy="158" r="8"/>
+          <circle class="ball" cx="102" cy="158" r="8"/><circle class="ball" cx="78" cy="144" r="8"/>
+          <text class="lbl" x="86" y="210" text-anchor="middle">cotton balls</text>
+          <!-- plate -->
+          <ellipse cx="300" cy="176" rx="58" ry="10" fill="#fff" stroke="var(--n400)" stroke-width="1.5"/>
+          <ellipse cx="300" cy="175" rx="40" ry="6" fill="none" stroke="var(--n300)" stroke-width="1.5"/>
+          <circle class="ball pb pb1" cx="284" cy="166" r="8"/><circle class="ball pb pb2" cx="300" cy="166" r="8"/>
+          <circle class="ball pb pb3" cx="316" cy="166" r="8"/><circle class="ball pb pb4" cx="292" cy="152" r="8"/>
+          <text class="lbl" x="300" y="210" text-anchor="middle">your plate</text>
+          <!-- cups (one per teammate) carrying a ball -->
+          <g class="carry">
+            <circle class="ball" cx="0" cy="0" r="8"/>
+            <polygon points="-44,-15 -9,-9 -9,9 -44,15" fill="var(--cup)"/><rect x="-44" y="-15" width="4" height="30" rx="2" fill="#fff" opacity=".85"/>
+            <polygon points="44,-15 9,-9 9,9 44,15" fill="var(--cup)"/><rect x="40" y="-15" width="4" height="30" rx="2" fill="#fff" opacity=".85"/>
+          </g>
+          <!-- timer -->
+          <circle class="ring-bg" cx="358" cy="40" r="20"/><circle class="ring" cx="358" cy="40" r="20"/>
+          <text x="358" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">60s</text>
+        </svg>
+      </div>
+      <div>
+        <div class="num">game 1</div>
+        <h2>hungry hungry reindeer</h2>
+        <div class="chips"><span>5 teams of 2</span><span>60 seconds</span><span class="prize">winners get an advantage</span></div>
+        <ol>
+          <li>each player gets a solo cup to use as their hands.</li>
+          <li>work together to scoop as many cotton balls onto your plate as you can.</li>
+          <li>cups only: no hands or any other body parts.</li>
+          <li>most cotton balls after 60 seconds gets an advantage in the next game.</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- 2. CHRISTMAS TOUCHDOWN -->
+    <article class="game">
+      <div class="scene g2">
+        <svg viewBox="0 0 400 220" role="img" aria-label="the holder anchors the placer behind the line while the placer stretches forward and sets a present down as far as possible">
+          <rect x="20" y="190" width="360" height="8" rx="4" fill="var(--n300)"/>
+          <line x1="154" y1="120" x2="154" y2="196" stroke="var(--accent-700)" stroke-width="3" stroke-dasharray="6 6"/>
+          <text class="lbl" x="148" y="216" text-anchor="end">the line</text>
+          <!-- holder -->
+          <g class="holder">
+            <rect x="91" y="134" width="20" height="56" rx="10" fill="var(--sage)"/>
+            <circle cx="101" cy="121" r="13" fill="var(--accent-300)"/>
+            <line x1="106" y1="150" x2="136" y2="172" stroke="var(--sage)" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <!-- placer, pivoting on their feet behind the line -->
+          <g class="placer">
+            <rect x="130" y="128" width="20" height="62" rx="10" fill="var(--accent)"/>
+            <circle cx="140" cy="116" r="13" fill="var(--accent-300)"/>
+            <line x1="140" y1="132" x2="140" y2="94" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/>
+            <g class="hgift"><rect x="131" y="74" width="18" height="18" rx="3" fill="var(--sage-700)"/><rect x="138" y="74" width="4" height="18" fill="var(--accent-300)"/></g>
+          </g>
+          <g class="ggift"><rect x="236" y="172" width="18" height="18" rx="3" fill="var(--sage-700)"/><rect x="243" y="172" width="4" height="18" fill="var(--accent-300)"/></g>
+          <g class="measure">
+            <line x1="154" y1="206" x2="245" y2="206" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M239 201 L246 206 L239 211" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <text class="lbl" x="300" y="70" text-anchor="middle">as far as</text>
+          <text class="lbl" x="300" y="86" text-anchor="middle">you can reach</text>
+        </svg>
+      </div>
+      <div>
+        <div class="num">game 2</div>
+        <h2>christmas touchdown</h2>
+        <div class="chips"><span>5 teams of 2</span><span>placer + holder</span></div>
+        <ol>
+          <li>one player is the placer, the other is the holder.</li>
+          <li>the holder stays behind the line and holds the placer back.</li>
+          <li>the placer stretches out and sets the item down as far from the line as possible.</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- 3. SANTA'S PASSWORD -->
+    <article class="game">
+      <div class="scene g3">
+        <svg viewBox="0 0 400 220" role="img" aria-label="the password sits inside the box; matching items on top of the box get swapped around until they're in the same order">
+          <!-- top row: the pieces the team swaps around -->
+          <g class="items" font-size="28" text-anchor="middle">
+            <g class="tree"><text x="125" y="82">🎄</text></g>
+            <g class="star"><text x="175" y="82">⭐</text></g>
+            <g class="gift"><text x="225" y="82">🎁</text></g>
+            <g class="bell"><text x="275" y="82">🔔</text></g>
+          </g>
+          <!-- lid + open box -->
+          <rect x="72" y="92" width="256" height="20" rx="9" fill="var(--cup)"/>
+          <rect x="190" y="92" width="20" height="20" fill="var(--accent-300)"/>
+          <rect x="80" y="112" width="240" height="82" rx="14" fill="var(--surface)" stroke="var(--n400)" stroke-width="2"/>
+          <!-- inside the box: the password, never moves -->
+          <g class="slots" fill="var(--n100)">
+            <rect x="103" y="126" width="44" height="50" rx="10"/><rect x="153" y="126" width="44" height="50" rx="10"/>
+            <rect x="203" y="126" width="44" height="50" rx="10"/><rect x="253" y="126" width="44" height="50" rx="10"/>
+          </g>
+          <g font-size="28" text-anchor="middle">
+            <text x="125" y="161">🔔</text><text x="175" y="161">🎄</text><text x="225" y="161">⭐</text><text x="275" y="161">🎁</text>
+          </g>
+          <g class="win">
+            <rect x="140" y="6" width="120" height="32" rx="16" fill="var(--sage-700)"/>
+            <text x="200" y="27" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">unlocked!</text>
+          </g>
+          <text class="lbl" x="200" y="212" text-anchor="middle">swap the top row to match the box</text>
+        </svg>
+      </div>
+      <div>
+        <div class="num">game 3</div>
+        <h2>santa’s password</h2>
+        <div class="chips"><span>2 teams of 5</span><span>race</span><span class="prize">winners get an advantage</span></div>
+        <ol>
+          <li>split into two teams of five.</li>
+          <li>switch the items around on your box until you get the order right.</li>
+          <li>first team to crack it wins and gets an advantage in the next game.</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- 4. SNOWBALL SACK -->
+    <article class="game">
+      <div class="scene g4">
+        <svg viewBox="0 0 400 220" role="img" aria-label="the thrower sits in a chair and tosses a cotton ball back over their head, the catcher at the front catches it in a paper bag, hands the bag back and walks to the back of the line">
+          <rect x="20" y="190" width="360" height="8" rx="4" fill="var(--n300)"/>
+          <!-- chair + thrower (facing right, away from the team) -->
+          <rect x="300" y="150" width="46" height="8" rx="4" fill="var(--accent-700)"/>
+          <rect x="300" y="108" width="8" height="82" rx="4" fill="var(--accent-700)"/>
+          <rect x="338" y="156" width="6" height="34" rx="3" fill="var(--accent-700)"/>
+          <rect x="312" y="112" width="20" height="42" rx="10" fill="var(--accent)"/>
+          <rect x="318" y="146" width="40" height="10" rx="5" fill="var(--accent)"/>
+          <circle cx="324" cy="100" r="13" fill="var(--accent-300)"/>
+          <line class="tarm" x1="321" y1="126" x2="321" y2="94" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/>
+          <text class="lbl" x="324" y="212" text-anchor="middle">thrower</text>
+          <!-- the line of teammates. whoever catches hands the bag back and goes to the back -->
+          <g class="p p1"><g class="parms" stroke="var(--sage)" stroke-width="6" stroke-linecap="round"><line x1="-6" y1="138" x2="-9" y2="100"/><line x1="6" y1="138" x2="9" y2="100"/></g><rect x="-10" y="134" width="20" height="56" rx="10" fill="var(--sage)"/><circle cx="0" cy="121" r="13" fill="var(--accent-300)"/></g>
+          <g class="p p2"><g class="parms" stroke="var(--sage-700)" stroke-width="6" stroke-linecap="round"><line x1="-6" y1="138" x2="-9" y2="100"/><line x1="6" y1="138" x2="9" y2="100"/></g><rect x="-10" y="134" width="20" height="56" rx="10" fill="var(--sage-700)"/><circle cx="0" cy="121" r="13" fill="var(--accent-300)"/></g>
+          <g class="p p3"><g class="parms" stroke="#8f9a6c" stroke-width="6" stroke-linecap="round"><line x1="-6" y1="138" x2="-9" y2="100"/><line x1="6" y1="138" x2="9" y2="100"/></g><rect x="-10" y="134" width="20" height="56" rx="10" fill="#8f9a6c"/><circle cx="0" cy="121" r="13" fill="var(--accent-300)"/></g>
+          <g class="p p4"><g class="parms" stroke="#a3835c" stroke-width="6" stroke-linecap="round"><line x1="-6" y1="138" x2="-9" y2="100"/><line x1="6" y1="138" x2="9" y2="100"/></g><rect x="-10" y="134" width="20" height="56" rx="10" fill="#a3835c"/><circle cx="0" cy="121" r="13" fill="var(--accent-300)"/></g>
+          <!-- the cotton ball -->
+          <g class="bx"><g class="by"><circle class="ball" cx="0" cy="0" r="8"/></g></g>
+          <!-- paper bag (+ the arms holding it up), drawn over the ball so it lands inside -->
+          <g class="bag">
+            <path d="M-16 -12 L16 -12 L13 12 L-13 12 Z" fill="var(--bag)"/>
+          </g>
+          <text class="lbl" x="245" y="212" text-anchor="middle">catcher</text>
+          <text class="lbl" x="95" y="212" text-anchor="middle">back of line</text>
+          <!-- timer -->
+          <circle class="ring-bg" cx="42" cy="40" r="20"/><circle class="ring" cx="42" cy="40" r="20"/>
+          <text x="42" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">2:00</text>
+        </svg>
+      </div>
+      <div>
+        <div class="num">game 4</div>
+        <h2>snowball sack</h2>
+        <div class="chips"><span>2 teams of 5</span><span>2 minutes</span></div>
+        <ol>
+          <li>split into two teams of five and pick one thrower per team.</li>
+          <li>the thrower sits in a chair and throws cotton balls back to the team lined up behind them.</li>
+          <li>the first person in line catches with a paper bag.</li>
+          <li>catch one? pass the bag to the player behind you and go to the back of the line.</li>
+          <li>timer goes off after two minutes.</li>
+        </ol>
+      </div>
+    </article>
+
+  </div>
+</div>
+
+<footer>made with ♡ for mia · shhh</footer>
+</body>
+</html>

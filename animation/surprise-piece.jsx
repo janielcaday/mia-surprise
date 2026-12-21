@@ -479,7 +479,7 @@ function SurpriseScene({ T, CUES }) {
 function Dec27Scene({ T, CUES }) {
   const D = CUES.Dec27;
   const chipIn = MOTION.pop(T, D, 0.5), chipMove = MOTION.draw(T, D + 0.8, 0.6);
-  const head = MOTION.enter(T, D + 1.3), c1 = MOTION.enter(T, D + 1.9), q = MOTION.pop(T, D + 2.6, 0.7);
+  const head = MOTION.enter(T, D + 1.3), c1 = MOTION.enter(T, D + 1.9), c2 = MOTION.enter(T, D + 2.6), q = MOTION.pop(T, D + 3.3, 0.7);
   const card = { width: 780, height: 400, boxSizing: 'border-box', padding: '44px 50px', borderRadius: 28, display: 'flex', flexDirection: 'column', gap: 18 };
   return (
     <Panel T={T} from={D} to={CUES.Dec28}>
@@ -495,7 +495,12 @@ function Dec27Scene({ T, CUES }) {
         <div style={{ font: `400 64px/1.08 ${H}` }}>town adventures & tasty eats</div>
         <div style={{ font: `400 30px/1.4 ${B}`, color: C.s700 }}>walk around town, grab food, see what we find.</div>
       </div>
-      <img src={ph("uploads/pasted-1795321445892-0.png")} alt="" style={abs(1192, 470, { width: 356, height: 400, objectFit: 'contain', pointerEvents: 'none',
+      <div style={abs(980, 470, { ...card, background: C.a200, ...fadeUp(c2, 50) })}>
+        <div style={{ font: `700 24px ${B}`, letterSpacing: '0.06em', textTransform: 'none', color: C.a700 }}>tonight · 6 pm</div>
+        <div style={{ font: `400 64px/1.08 ${H}`, color: C.a700 }}>dinner at campfire</div>
+        <div style={{ font: `400 30px/1.4 ${B}`, color: C.a600 }}>8160 s main st, helen. menu’s on the website!</div>
+      </div>
+      <img src={ph("uploads/pasted-1795321445892-0.png")} alt="" style={abs(1420, 70, { width: 320, height: 360, objectFit: 'contain', pointerEvents: 'none',
         transformOrigin: '50% 100%', transform: `scale(${Math.max(q, 0)}) rotate(${Math.sin(T * 2) * 3}deg)` })} />
     </Panel>
   );
