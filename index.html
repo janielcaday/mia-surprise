@@ -119,6 +119,8 @@
   }
   .btn:hover { transform: translateY(-2px) rotate(-1deg); }
   .btn svg { width: 22px; height: 22px; }
+  .games-cta { margin-top: 22px; background: var(--sage-900); color: var(--sage-200); }
+  .games-cta h2 { color: var(--bg); }
   .cta small { display: block; margin-top: 12px; font-size: 13px; opacity: .8; text-align: center; }
 
   footer { position: relative; z-index: 1; padding: 48px 0 64px; color: var(--muted); font-size: 15px; text-align: center; }
@@ -139,6 +141,13 @@
   .copy { display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 999px; background: var(--accent-200); color: var(--accent-800); cursor: pointer; align-self: flex-start; margin-top: -4px; flex: none; transition: background .15s, color .15s; }
   .copy:hover { background: var(--accent-300); }
   .copy.done { background: var(--sage-200); color: var(--sage-800); }
+  .dinner { scroll-margin-top: 80px; margin-top: 22px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; background: var(--accent-200); color: var(--accent-800); border-radius: var(--r-lg); padding: 28px 32px; }
+  .dinner .tag { background: var(--accent-300); color: var(--accent-800); }
+  .dinner h3 { font-size: clamp(26px, 3.2vw, 32px); margin: 12px 0 6px; }
+  .dinner p { margin: 0; color: var(--accent-700); }
+  .dinner .copy { background: var(--accent-300); }
+  .dinner .copy:hover { background: #ffb488; }
+  .dinner .btn { background: var(--accent); color: var(--bg); font-size: 20px; padding: 16px 24px; }
   .phones { scroll-margin-top: 80px; margin-top: 22px; background: var(--surface); border-radius: var(--r-lg); }
   .phones summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 14px; padding: 24px 32px; font: 400 26px/1.1 var(--head); }
   .phones summary::-webkit-details-marker { display: none; }
@@ -180,16 +189,15 @@
   /* weather + packing */
   #weather, #pack, #covered, #playlist { scroll-margin-top: 80px; }
   .prep-grid { display: grid; grid-template-columns: 1fr; gap: 22px; margin-top: 44px; }
-  .wx-now { margin: 0; font-size: 18px; }
-  .wx-now b { font: 400 34px/1 var(--head); color: var(--sage-900); margin-right: 6px; }
-  .wx-days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
-  .wx-day { background: color-mix(in srgb, var(--bg) 70%, transparent); border-radius: var(--r-md); padding: 14px 10px; text-align: center; }
+  /* weather: 3 standalone cards (sat/sun/mon), no parent card */
+  .wx-days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .wx-day { background: var(--sage-200); color: var(--sage-800); border-radius: var(--r-lg); padding: 20px 12px; text-align: center; }
   .wx-day .d { font-weight: 700; font-size: 13px; letter-spacing: 0.04em; color: var(--sage-700); }
-  .wx-day .i { font-size: 28px; line-height: 1.2; margin: 6px 0 2px; }
-  .wx-day .hl { font: 400 22px/1.1 var(--head); color: var(--sage-900); }
-  .wx-day .hl small { font: 600 14px var(--body); color: var(--sage-700); }
+  .wx-day .i { font-size: 30px; line-height: 1.2; margin: 6px 0 2px; }
+  .wx-day .hl { display: flex; justify-content: center; gap: 22px; font: 400 24px/1.1 var(--head); color: var(--sage-900); }
+  .wx-day .hl small { display: block; font: 700 11px/1 var(--body); letter-spacing: 0.06em; color: var(--sage-700); margin-bottom: 4px; }
   .wx-day .r { font-size: 13px; color: var(--sage-700); margin-top: 4px; }
-  .wx-note { margin: 14px 0 0; font-size: 14px; color: var(--sage-700); }
+  .wx-note { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
   .bring { list-style: none; margin: 0; padding: 0; }
   .bring li + li { border-top: 1px solid var(--divider); }
   .got { list-style: none; margin: 0; padding: 0; }
@@ -251,10 +259,9 @@
     <ul id="nav-links">
       <li><a href="#cabin">cabin</a></li>
       <li><a href="#plan">plan</a></li>
+      <li><a href="#dinner">dinner</a></li>
       <li><a href="#phones">who’s who</a></li>
-      <!-- WEATHER nav link: uncomment with the rest of the weather blocks
       <li><a href="#weather">weather</a></li>
-      -->
       <li><a href="#pack">pack</a></li>
       <li><a href="#wishlist">wishlist</a></li>
       <li><a href="#playlist">playlist</a></li>
@@ -292,7 +299,7 @@
         <div class="card">
           <h3>cabin info</h3>
           <dl>
-            <dt>where</dt><dd class="addr-row"><span id="addr">189 Snowdrift Pl, Cleveland, GA 30528</span> <button type="button" class="copy" data-copy="#addr" aria-label="copy address" title="copy address"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V6a3 3 0 0 1 3-3h9"/></svg></button></dd>
+            <dt>where</dt><dd class="addr-row"><span id="addr"><a href="https://www.google.com/maps/search/?api=1&amp;query=189+Snowdrift+Pl+Cleveland+GA+30528" target="_blank" rel="noopener">189 Snowdrift Pl, Cleveland, GA 30528</a></span> <button type="button" class="copy" data-copy="#addr" aria-label="copy address" title="copy address"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V6a3 3 0 0 1 3-3h9"/></svg></button></dd>
             <dt>check-in</dt><dd>sat dec 26 · doors open 7:00 pm</dd>
             <dt>checkout</dt><dd>mon dec 28 · 10:00 am</dd>
             <!-- <dt>parking</dt><dd>Parking lot fits a maximum of five cars, so carpool if you can</dd> -->
@@ -318,8 +325,17 @@
 
       <div class="days">
         <div class="card"><span class="tag">sat · dec 26</span><h3>surprise</h3><p>doors open at 7. be inside by 8.</p></div>
-        <div class="card"><span class="tag">sun · dec 27</span><h3>round two</h3><p>explore the town</p></div>
+        <div class="card"><span class="tag">sun · dec 27</span><h3>round two</h3><p>explore the town, then dinner at 6</p></div>
         <div class="card"><span class="tag">mon · dec 28</span><h3>checkout · 10 am</h3></div>
+      </div>
+
+      <div class="dinner" id="dinner">
+        <div>
+          <span class="tag">sun · dec 27 · 6:00 pm</span>
+          <h3>dinner at campfire</h3>
+          <p class="addr-row"><span id="dinner-addr"><a href="https://www.google.com/maps/search/?api=1&amp;query=Campfire+8160+S+Main+St+Helen+GA+30545" target="_blank" rel="noopener">8160 S Main St, Helen, GA 30545</a></span> <button type="button" class="copy" data-copy="#dinner-addr" aria-label="copy address" title="copy address"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V6a3 3 0 0 1 3-3h9"/></svg></button></p>
+        </div>
+        <a class="btn" href="https://www.gatherroundthefire.com/menu" target="_blank" rel="noopener">see the menu ↗</a>
       </div>
 
       <!-- MOCK: names + last-four digits are placeholders. Edit each <li>: digits in .num, name in .who -->
@@ -352,19 +368,12 @@
   <section id="prep">
     <div class="wrap">
       <div class="eyebrow">before you go</div>
-      <!-- WEATHER heading: swap back to this one when weather is uncommented
       <h2 style="font-size: clamp(40px, 6vw, 64px)">weather &amp; packing</h2>
-      -->
-      <h2 style="font-size: clamp(40px, 6vw, 64px)">packing</h2>
       <div class="prep-grid">
-        <!-- WEATHER (commented out for now). forecast only reaches 16 days out, so the real sat/sun/mon forecast shows up around dec 10–11. uncomment the 4 WEATHER blocks (nav link, heading, card, script) when closer.
-        <div class="card green" id="weather">
-          <h3>cabin weather</h3>
-          <p class="wx-now" id="wx-now">checking the mountains…</p>
-          <div class="wx-days" id="wx-days"></div>
+        <div id="weather">
+          <div class="wx-days" id="wx-days"><div class="wx-day"><div class="d">sat 26</div><div class="i">⛰️</div><div class="r">loading…</div></div><div class="wx-day"><div class="d">sun 27</div><div class="i">⛰️</div><div class="r">loading…</div></div><div class="wx-day"><div class="d">mon 28</div><div class="i">⛰️</div><div class="r">loading…</div></div></div>
           <p class="wx-note" id="wx-note"></p>
         </div>
-        -->
         <div class="card" id="pack">
           <h3>dont forget</h3>
           <p class="note">some items you might not typically pack! checkmarks save on your phone so you can pack as you go</p>
@@ -463,6 +472,21 @@
           <small>~3 mb, give it a sec to load</small>
         </div>
       </div>
+      <!-- GAMES card (commented out until closer to the date). uncomment to show the "see the games" button. games.html stays live at its url either way.
+      <div class="cta games-cta" id="games">
+        <div>
+          <div class="eyebrow" style="color: var(--sage-200)">game night</div>
+          <h2>the games</h2>
+          <p>four games, how to play each one, and what winning gets you.</p>
+        </div>
+        <div>
+          <a class="btn" href="games.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="16" cy="12.5" r="1.2" fill="currentColor"/></svg>
+            see the games
+          </a>
+        </div>
+      </div>
+      -->
     </div>
   </section>
 
@@ -529,42 +553,37 @@ document.querySelectorAll('.copy').forEach(btn => {
     cb.addEventListener('change', () => { packed[cb.dataset.k] = cb.checked; localStorage.setItem(PACK_KEY, JSON.stringify(packed)); });
   });
 
-  /* WEATHER (commented out for now). forecast only reaches 16 days out, so the real sat/sun/mon forecast shows up around dec 10–11. uncomment the 4 WEATHER blocks (nav link, heading, card, script) when closer.
   // cabin weather via open-meteo (free, no api key). forecasts reach 16 days out,
   // so the trip days show typical december temps until they're in range.
   (async () => {
-    const now = document.getElementById('wx-now'), days = document.getElementById('wx-days'), wxNote = document.getElementById('wx-note');
+    const days = document.getElementById('wx-days'), wxNote = document.getElementById('wx-note');
     const WX = { 0:['☀️','clear'],1:['🌤️','mostly clear'],2:['⛅','partly cloudy'],3:['☁️','cloudy'],45:['🌫️','foggy'],48:['🌫️','foggy'],
       51:['🌦️','drizzle'],53:['🌦️','drizzle'],55:['🌦️','drizzle'],56:['🌧️','freezing drizzle'],57:['🌧️','freezing drizzle'],
       61:['🌧️','rain'],63:['🌧️','rain'],65:['🌧️','heavy rain'],66:['🌧️','freezing rain'],67:['🌧️','freezing rain'],
       71:['🌨️','snow'],73:['🌨️','snow'],75:['❄️','heavy snow'],77:['🌨️','snow'],80:['🌦️','showers'],81:['🌧️','showers'],82:['🌧️','heavy showers'],
       85:['🌨️','snow showers'],86:['❄️','snow showers'],95:['⛈️','storms'],96:['⛈️','storms'],99:['⛈️','storms'] };
     const TRIP = [['2026-12-26','sat 26'],['2026-12-27','sun 27'],['2026-12-28','mon 28']];
-    const typical = () => TRIP.map(([, label]) => `<div class="wx-day"><div class="d">${label}</div><div class="i">🧥</div><div class="hl">~50° <small>/ 30°</small></div><div class="r">typical</div></div>`).join('');
+    const typical = () => TRIP.map(([, label]) => `<div class="wx-day"><div class="d">${label}</div><div class="i">🧥</div><div class="hl"><span><small>low</small>~30°</span><span><small>high</small>~50°</span></div><div class="r">typical</div></div>`).join('');
     try {
-      const url = 'https://api.open-meteo.com/v1/forecast?latitude=34.597&longitude=-83.763&current=temperature_2m,weather_code'
+      const url = 'https://api.open-meteo.com/v1/forecast?latitude=34.597&longitude=-83.763'
         + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max'
         + '&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=16';
       const r = await fetch(url); if (!r.ok) throw 0;
       const w = await r.json();
-      const c = WX[w.current.weather_code] || ['🌡️', ''];
-      now.innerHTML = `<b>${Math.round(w.current.temperature_2m)}°</b> ${c[1]} at the cabin right now`;
       const idx = TRIP.map(([d]) => w.daily.time.indexOf(d));
       if (idx.every(i => i >= 0)) {
         days.innerHTML = TRIP.map(([, label], k) => { const i = idx[k], x = WX[w.daily.weather_code[i]] || ['🌡️', ''];
-          return `<div class="wx-day"><div class="d">${label}</div><div class="i" title="${x[1]}">${x[0]}</div><div class="hl">${Math.round(w.daily.temperature_2m_max[i])}° <small>/ ${Math.round(w.daily.temperature_2m_min[i])}°</small></div><div class="r">${w.daily.precipitation_probability_max[i] ?? 0}% rain</div></div>`; }).join('');
+          return `<div class="wx-day"><div class="d">${label}</div><div class="i" title="${x[1]}">${x[0]}</div><div class="hl"><span><small>low</small>${Math.round(w.daily.temperature_2m_min[i])}°</span><span><small>high</small>${Math.round(w.daily.temperature_2m_max[i])}°</span></div><div class="r">${w.daily.precipitation_probability_max[i] ?? 0}% rain</div></div>`; }).join('');
         wxNote.textContent = 'live forecast for the weekend. pack accordingly!';
       } else {
         days.innerHTML = typical();
         wxNote.textContent = 'real forecast for the weekend shows up around dec 11. until then, these are typical december temps. it gets cold at night!';
       }
     } catch {
-      now.textContent = 'couldn’t load the weather right now.';
       days.innerHTML = typical();
       wxNote.textContent = 'typical december temps in the mountains. bring layers!';
     }
   })();
-  */
 </script>
 </body>
 </html>
